@@ -85,8 +85,10 @@ function ScoreRing({ score }) {
         transform="rotate(-90 65 65)"
         style={{ transition: 'stroke-dashoffset 0.6s ease' }}
       />
-      <text x="65" y="62" textAnchor="middle" className="score-ring__value">{score}</text>
-      <text x="65" y="80" textAnchor="middle" className="score-ring__unit">%</text>
+      <text x="65" y="70" textAnchor="middle">
+        <tspan className="score-ring__value">{score}</tspan>
+        <tspan className="score-ring__unit" dx="2">%</tspan>
+      </text>
     </svg>
   );
 }
@@ -142,16 +144,71 @@ export default function Interview() {
   const handleToggle = (i) => {
     setOpenIndex((prev) => (prev === i ? -1 : i));
   };
+const hasResume = Boolean(report?.resume?.trim());
 
+const hasSelfDescription = Boolean(
+    report?.selfDescription?.trim()
+);
+
+const profileContent = hasResume
+    ? {
+        title: "Uploaded Resume",
+        content: report.resume
+    }
+    : hasSelfDescription
+    ? {
+        title: "Self Description",
+        content: report.selfDescription
+    }
+    : null;
   return (
     <div className="interview-page">
       <div className="interview-page__topbar">
         <h1>Interview Report</h1>
           <button type="button" className="topbar__home-btn" onClick={() => navigate('/')}>
-    <Icon.home />
-    Home
-  </button>
+          <Icon.home />
+              Home
+          </button>
       </div>
+
+
+<div className="source-documents">
+  <div className="source-documents__header">
+    <h2>Source Documents</h2>
+    <p>Documents used to generate this interview report</p>
+  </div>
+
+  <div className="source-documents__grid">
+    {/* Job Description */}
+    <details className="source-document">
+      <summary>
+        <span className="source-document__icon">📄</span>
+        <span>Job Description</span>
+        <span className="source-document__action">View JD</span>
+      </summary>
+
+      <div className="source-document__content">
+        {report.jobDescription || "Job description not available."}
+      </div>
+    </details>
+
+    {/* Resume / Self Description */}
+    {profileContent && (
+      <details className="source-document">
+        <summary>
+          <span className="source-document__icon">📋</span>
+          <span>{profileContent.title}</span>
+          <span className="source-document__action">View Details</span>
+        </summary>
+
+        <div className="source-document__content">
+          {profileContent.content}
+        </div>
+      </details>
+    )}
+  </div>
+</div>
+
 
       <div className="interview-layout">
         {/* Left: Sections */}

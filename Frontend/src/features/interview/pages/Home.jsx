@@ -4,25 +4,71 @@ import '../style/home.scss'
 import { useInterview } from '../hooks/useinterview'
 import { useNavigate } from 'react-router'
 import { useAuth } from '../../auth/hooks/useAuth'
+import { toast } from "react-toastify"
 const Home = () => {
  
-    const { loading, generateReport,reports } = useInterview()
+    const {isGenerating, generateReport,reports } = useInterview()
     const [ jobDescription, setJobDescription ] = useState("")
     const [ selfDescription, setSelfDescription ] = useState("")
     const resumeInputRef = useRef()  
 
     const navigate = useNavigate()
-    const {handleLogout}=useAuth()
-    const logout=async()=>{
-        await handleLogout()
-        navigate('/login')
+    const {user,handleLogout}=useAuth()
+    const getInitials = (name = "") => {
+        return name
+            .trim()
+            .split(/\s+/)
+            .slice(0, 2)
+            .map(word => word[0].toUpperCase())
+            .join("")
+    }
+    const logout = async () => {
+        try {
+            await handleLogout()
+
+            toast.success("Logged out successfully!")
+
+            navigate("/login")
+        } catch (err) {
+            toast.error(
+                err.response?.data?.message ||
+                "Logout failed. Please try again."
+            )
+        }
     }
 
-    const handleGenerateReport = async () => {
-        const resumeFile = resumeInputRef.current.files[ 0 ]
-        const data = await generateReport({ jobDescription, selfDescription, resumeFile })
-        navigate(`/interview/${data._id}`)
+const handleGenerateReport = async () => {
+    const resumeFile = resumeInputRef.current?.files?.[0]
+
+    // Validate Job Description
+    if (!jobDescription.trim()) {
+        toast.error("Please enter a Job Description.")
+        return
     }
+
+    // Validate Resume or Self Description
+    if (!resumeFile && !selfDescription.trim()) {
+        toast.error("Please upload your resume or provide a self-description.")
+        return
+    }
+
+    try {
+        const data = await generateReport({
+            jobDescription,
+            selfDescription,
+            resumeFile
+        })
+
+        if (data?._id) {
+            navigate(`/interview/${data._id}`)
+        }
+    } catch (error) {
+        toast.error(
+            error.response?.data?.message ||
+            "Failed to generate report. Please try again."
+        )
+    }
+}
     const [resumeFileName, setResumeFileName] = useState(null)
 
     const handleResumeChange = (e) => {
@@ -36,16 +82,23 @@ const Home = () => {
         setResumeFileName(null)
     }
 
-    if (loading) {
+    if (isGenerating) {
         return (
             <main className='loading-screen'>
-                <h1>Loading your interview report...</h1>
+                <div className="loader"></div>
+
+                <h2>Generating Your Interview Report</h2>
+
+
             </main>
         )
     }
     return (
         <div className='home-page'>
-            <button type='button' className='logout-btn' onClick={handleLogout}>
+            <div className="user-avatar" title={user?.username || "User"}>
+                {getInitials(user?.username || "User")}
+            </div>
+            <button type='button' className='logout-btn' onClick={logout}>
                 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                     <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
                     <polyline points="16 17 21 12 16 7" />

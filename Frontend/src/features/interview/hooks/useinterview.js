@@ -1,10 +1,11 @@
 import { getAllInterviewReports, generateInterviewReport, getInterviewReportById } from "../services/interview.api"
-import { useContext,useEffect } from "react"
+import { useContext,useEffect,useState } from "react"
 import { InterviewContext } from "../interviewContext"
 import { useParams } from "react-router"
 
 export const useInterview=()=>{
     const context=useContext(InterviewContext)
+    const [isGenerating, setIsGenerating] = useState(false)
     const {interviewId}=useParams()
 
 
@@ -16,7 +17,7 @@ export const useInterview=()=>{
     const { loading, setLoading, report, setReport, reports, setReports } = context
 
     const generateReport = async ({ jobDescription, selfDescription, resumeFile }) => {
-        setLoading(true)
+        setIsGenerating(true)
         let response = null
         try {
             response = await generateInterviewReport({ jobDescription, selfDescription, resumeFile })
@@ -24,7 +25,7 @@ export const useInterview=()=>{
         } catch (error) {
             console.log(error)
         } finally {
-            setLoading(false)
+            setIsGenerating(false)
         }
 
         return response.interviewReport
@@ -64,5 +65,5 @@ export const useInterview=()=>{
         }
     }, [ interviewId ])
 
-    return { loading, report, reports, generateReport, getReportById, getReports}
+    return { loading, isGenerating,report, reports, generateReport, getReportById, getReports}
 }
