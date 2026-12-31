@@ -6,7 +6,11 @@ import React from 'react'
 const Protected = ({children}) => {
     const{loading,user}=useAuth()  
     if(loading){
-        return (<main><h1>Loading...</h1></main>)
+        <main className="loading-screen">
+            <div className="loader"></div>
+            <h2>Starting the application...</h2>
+            <p>This may take up to 30 seconds on the first visit.</p>
+        </main>
     }
     if(!user){
         return <Navigate to={'/login'}/>

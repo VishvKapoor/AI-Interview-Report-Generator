@@ -13,9 +13,9 @@ export const AuthProvider=({children})=>{
             try{
                 const data=await getMe()
                 setUser(data.user)
-            }catch(err){
-                console.log(err)
-            }finally{
+            }
+                
+            finally{
                 setLoading(false)
             }
         }
