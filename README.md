@@ -1,6 +1,6 @@
 # 🤖 AI Interview Report Generator
 
-An AI-powered full-stack interview preparation platform that analyzes your resume, job description, and self-description to generate personalized interview reports with actionable insights.
+An AI-powered application that evaluates resume–job description compatibility and generates detailed interview reports, including match scores, skill gaps, interview questions, and preparation roadmaps.
 
 ---
 
@@ -46,6 +46,7 @@ AI Interview Report Generator uses Google Gemini AI to evaluate your profile aga
 ## 🔗 Live Demo
 
 👉 [Live Link](https://ai-interview-report-generator-frontend.onrender.com/)
+
 
 
 ## 📸 Screenshots
