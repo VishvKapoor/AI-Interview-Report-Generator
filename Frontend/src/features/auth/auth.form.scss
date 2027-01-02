@@ -57,8 +57,13 @@ main {
         flex-direction: column;
         gap: 0.5rem;
 
-
-
+        label {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: $text-muted;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
         input {
             background: $input-bg;
             border: 1px solid $input-border;
