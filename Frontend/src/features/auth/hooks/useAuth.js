@@ -1,6 +1,6 @@
 import { useContext} from "react";
 import { Authcontext } from "../auth.context";
-import { login,register} from "../services/auth.api";
+import { login,register,logout} from "../services/auth.api";
 
 export const useAuth=()=>{
     const context=useContext(Authcontext)//using Authcontext
@@ -43,6 +43,7 @@ const handleRegister = async ({ username, email, password }) => {
     const handleLogout=async()=>{
         setLoading(true)
         try{
+            await logout()
             setUser(null)
         }
         finally{
