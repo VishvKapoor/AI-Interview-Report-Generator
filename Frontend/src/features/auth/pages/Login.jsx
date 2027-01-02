@@ -12,7 +12,25 @@ const Login = () => {
 
     const [email, setEmail] = useState("")
     const [password, setPassword] = useState("")
+const handleDemoLogin = async () => {
+    try {
+        await handleLogin({
+            email: "user123@gmail.com",
+            password: "user123"
+        })
 
+        toast.success("Welcome to the demo account!")
+
+        navigate("/")
+    } catch (err) {
+        const errorMessage =
+            err.response?.data?.message ||
+            err.message ||
+            "Unable to access demo account. Please try again."
+
+        toast.error(errorMessage)
+    }
+}
 
     const handleSubmit = async (e) => {
         e.preventDefault()
@@ -51,6 +69,7 @@ const Login = () => {
                             id="email"
                             name="email"
                             placeholder="Enter email address"
+                            value={email}
                         />
                     </div>
 
@@ -64,6 +83,7 @@ const Login = () => {
                             id="password"
                             name="password"
                             placeholder="Enter password"
+                            value={password}
                         />
                     </div>
 
@@ -74,6 +94,14 @@ const Login = () => {
                     >
                         {loading ? "Logging in..." : "Login"}
                     </button>
+                <button
+                    type="button"
+                    className="demo-button"
+                    onClick={handleDemoLogin}
+                    disabled={loading}
+                >
+                    {loading ? "Opening demo account..." : "Try Demo Account"}
+                </button>
                 </form>
 
                 <p>
