@@ -19,6 +19,7 @@ AI Interview Report Generator uses Google Gemini AI to evaluate your profile aga
 - ❓ **Interview Questions** — Generates relevant technical and behavioral questions
 - 🗺️ **Learning Roadmap** — Provides a personalized roadmap to bridge the gaps
 - 📁 **Report History** — Save and revisit all your previously generated reports
+- ⚡ Demo Account Access – Allows visitors to explore the application directly without creating a new account.
 
 ---
 
@@ -49,19 +50,38 @@ AI Interview Report Generator uses Google Gemini AI to evaluate your profile aga
 
 ## 📸 Screenshots
 
-### 🏠 Home Page
-<img width="1280" height="714" alt="Screenshot 2026-06-22 at 2 05 59 PM" src="https://github.com/user-attachments/assets/ad44d64f-9213-4219-9228-910e380eb422" />
+### 🔒 Login Page
 
-<img width="1280" height="716" alt="Screenshot 2026-06-22 at 2 07 10 PM" src="https://github.com/user-attachments/assets/88d8de56-28f6-4608-ab5c-3ecfb9f9a2cb" />
+<img width="1280" height="715" alt="Screenshot 2027-01-02 at 3 15 37 PM" src="https://github.com/user-attachments/assets/914d5c23-517a-43b6-8c00-a6495f113755" />
+
+
+
+### 🏠 Home Page
+
+<img width="1280" height="715" alt="Screenshot 2027-01-02 at 3 04 16 PM" src="https://github.com/user-attachments/assets/9d6d429d-19c9-449f-9e2d-73f4390e501d" />
+
+
+
+<img width="1275" height="714" alt="Screenshot 2027-01-02 at 3 06 29 PM" src="https://github.com/user-attachments/assets/e3a31820-87f4-43a3-adac-82a4d1c9c044" />
+
 
 
 ### 📊 Interview Report
 
-<img width="1280" height="716" alt="Screenshot 2026-06-22 at 2 08 20 PM" src="https://github.com/user-attachments/assets/3aed9357-1e2e-46cb-b435-bd83990caa75" />
 
-<img width="1280" height="716" alt="Screenshot 2026-06-22 at 2 08 45 PM" src="https://github.com/user-attachments/assets/b60c4c0b-b6a8-456b-89e5-9e186064ee66" />
 
-<img width="1280" height="717" alt="Screenshot 2026-06-22 at 2 09 16 PM" src="https://github.com/user-attachments/assets/4044db4d-cf95-4c8e-83ca-ed3b7c10865e" />
+
+<img width="1280" height="715" alt="Screenshot 2027-01-02 at 3 08 20 PM" src="https://github.com/user-attachments/assets/036b0a7b-9f22-4c63-8ef8-3290c1cc9695" />
+
+<img width="1280" height="606" alt="Screenshot 2027-01-02 at 3 20 12 PM" src="https://github.com/user-attachments/assets/80014728-0ca3-4dbd-aad6-5d7649a681d6" />
+
+
+<img width="1279" height="714" alt="Screenshot 2027-01-02 at 3 19 03 PM" src="https://github.com/user-attachments/assets/00cedd3b-495d-422a-ac95-28e5962ac187" />
+
+<img width="1280" height="716" alt="Screenshot 2027-01-02 at 3 18 19 PM" src="https://github.com/user-attachments/assets/57dc1d33-d3ee-429d-8098-03f5e4d78d1f" />
+
+
+
 
 
 ---
